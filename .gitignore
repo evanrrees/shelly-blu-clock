@@ -1,0 +1,48 @@
+# Default-deny: ignore everything, then include by name. A new top-level file or directory stays untracked
+# until it is listed here. (Later patterns win, so the exclusions at the bottom beat the includes.)
+*
+
+# --- included
+!.gitignore
+!.gitattributes
+!.editorconfig
+!.pre-commit-config.yaml
+!.yamllint.yaml
+!.python-version
+!biome.json
+!pyproject.toml
+!uv.lock
+!AGENTS.md
+!README.md
+!LICENSE
+!/.github/
+!/.github/**
+!/src/
+!/src/**
+!/tests/
+!/tests/**
+
+# --- never, even inside an included directory: secrets and generated files
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+certs/
+**/certs/
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+node_modules/
+**/node_modules/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+.DS_Store

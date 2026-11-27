@@ -1,0 +1,79 @@
+[project]
+name = "shelly-blu-clock"
+version = "0.1.0"
+description = "Set a Shelly BLU H&T Display ZB's clock over Bluetooth, without the Shelly app or account"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "bleak>=3.1.0",
+]
+
+[project.scripts]
+shelly-blu-clock = "shelly_blu_clock:main"
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "ruff",
+  "ty",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+# --- ruff: everything on, minus the rules that are noise or fight the formatter
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "D1",      # missing docstrings: document what needs it, not everything
+  "D203",    # conflicts with D211
+  "D213",    # conflicts with D212
+  "COM812",  # conflicts with the formatter
+  "ISC001",  # conflicts with the formatter
+  "CPY",     # copyright headers
+  "TD002",   # TODO author
+  "TD003",   # TODO issue link
+  "FIX002",  # TODOs are allowed
+  "EM101",   # literal in exception message
+  "EM102",   # f-string in exception message
+  "TRY003",  # long exception messages
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "ANN", "INP001"]
+"src/shelly_blu_clock/__init__.py" = ["T201"]  # a CLI: printing to the terminal is its output
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# --- ty: every rule is an error (missing annotations are ruff ANN's job)
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.terminal]
+error-on-warning = true
+
+# --- pytest
+[tool.pytest.ini_options]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["shelly_blu_clock"]
+
+# --- typos (spell checker): add false positives here
+[tool.typos.default.extend-words]
